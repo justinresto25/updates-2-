@@ -1,12 +1,69 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Resto Quote Tool</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
-</html>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Resto Profit Tool</title>
+</head>
+<body style="font-family:sans-serif;padding:20px;">
+
+<h1>Resto Home & Grounds LLC</h1>
+
+<h3>Property Size</h3>
+<select id="size">
+  <option>Small</option>
+  <option selected>Medium</option>
+  <option>Large</option>
+  <option>Estate</option>
+</select>
+
+<h2>Pricing</h2>
+<p id="t1"></p>
+<p id="t2"></p>
+<p id="t3"></p>
+
+<h2>Costs</h2>
+<p id="c1"></p>
+<p id="c2"></p>
+<p id="c3"></p>
+
+<h2>🔥 Your Monthly Income</h2>
+<p id="income"></p>
+
+<script>
+const SIZE = { Small:0.9, Medium:1, Large:1.25, Estate:1.5 };
+
+const crewRate = 20;
+const crewSize = 2;
+const bonus = 10;
+const ownerRate = 50;
+const overhead = 300;
+
+const services = [
+  {p:95,f:28,h:1,t:"crew",tier:1},
+  {p:500,f:2,h:3,t:"crew",tier:1},
+  {p:120,f:1,h:1,t:"owner",tier:1},
+
+  {p:300,f:1,h:2,t:"crew",tier:2},
+  {p:650,f:1,h:3,t:"crew",tier:2},
+  {p:1500,f:1,h:8,t:"crew",tier:2},
+  {p:275,f:1,h:1,t:"owner",tier:2},
+
+  {p:350,f:2,sub:180,t:"sub",tier:3},
+  {p:220,f:2,sub:120,t:"sub",tier:3},
+  {p:1400,f:1,sub:950,t:"sub",tier:3},
+  {p:0,f:24,h:1,t:"owner",tier:3}
+];
+
+function calc(){
+  let size = document.getElementById("size").value;
+  let mult = SIZE[size];
+
+  let r1=0,r2=0,r3=0,c1=0,c2=0,c3=0,owner=0;
+
+  services.forEach(s=>{
+    let rev = s.p*s.f*mult;
+    let cost = 0;
+
+    if(s.t==="crew"){
+      cost = (s.h*crewRate*crewSize*s.f)+(bonus*s.f);
+    }
+    if
